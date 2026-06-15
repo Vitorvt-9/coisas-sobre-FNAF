@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FNAF Archives - Guia Completo de Five Nights at Freddy's</title>
+
+<style>
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:#090909;
+    color:#f1f1f1;
+    line-height:1.6;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar{
+    width:10px;
+}
+::-webkit-scrollbar-track{
+    background:#111;
+}
+::-webkit-scrollbar-thumb{
+    background:#9c0000;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+    background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420?w=1600");
+    background-size:cover;
+    background-position:center;
+}
+
+.hero{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:4rem;
+    color:#ff3c3c;
+    margin-bottom:15px;
+    text-shadow:0 0 20px red;
+}
+
+.hero p{
+    font-size:1.2rem;
+    color:#ddd;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 30px;
+    background:#b00000;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    background:#ff0000;
+}
+
+/* =========================
+   NAV
+========================= */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:#0d0d0d;
+    border-bottom:1px solid #222;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:15px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#ff3b3b;
+}
+
+/* =========================
+   SECTION
+========================= */
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    color:#ff3b3b;
+    margin-bottom:40px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111;
+    border:1px solid #242424;
+    padding:25px;
+    border-radius:12px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#ff2b2b;
+}
+
+.card h3{
+    color:#ff4a4a;
+    margin-bottom:10px;
+}
+
+/* =========================
+   TABS
+========================= */
+.tabs{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.tab-btn{
+    background:#151515;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:6px;
+}
+
+.tab-btn.active{
+    background:#b00000;
+}
+
+.tab-content{
+    display:none;
+    background:#101010;
+    padding:25px;
+    border-radius:10px;
+}
+
+.tab-content.active{
+    display:block;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+.timeline{
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline-item{
+    border-left:3px solid #ff0000;
+    padding-left:20px;
+    margin-bottom:30px;
+}
+
+.timeline-item h3{
+    color:#ff4040;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.center{
+    text-align:center;
+}
+
+.reveal-btn{
+    padding:15px 25px;
+    background:#b00000;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.reveal-btn:hover{
+    background:#ff0000;
+}
+
+/* =========================
+   MODAL
+========================= */
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    z-index:2000;
+}
+
+.modal-content{
+    background:#111;
+    max-width:700px;
+    width:100%;
+    padding:30px;
+    border-radius:12px;
+    border:1px solid #ff0000;
+}
+
+.close{
+    float:right;
+    cursor:pointer;
+    font-size:25px;
+    color:red;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    text-align:center;
+    padding:40px;
+    background:#050505;
+    border-top:1px solid #222;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.8rem;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hero">
+<h1>FNAF ARCHIVES</h1>
+
+<p>
+Bem-vindo ao portal definitivo sobre Five Nights at Freddy's.
+Aprenda as mecânicas do jogo, descubra como os animatrônicos funcionam,
+entenda a lore e mergulhe nos maiores mistérios da franquia.
+</p>
+
+<a href="#como-funciona" class="btn">Explorar o Universo FNAF</a>
+</div>
+</header>
+
+<nav>
+<ul>
+<li><a href="#como-funciona">Gameplay</a></li>
+<li><a href="#animatronicos">Animatrônicos</a></li>
+<li><a href="#sistemas">Sistemas</a></li>
+<li><a href="#lore">Lore</a></li>
+<li><a href="#easter-eggs">Mistérios</a></li>
+<li><a href="#dicas">Dicas</a></li>
+</ul>
+</nav>
+
+<section id="como-funciona">
+
+<h2 class="section-title">Como Five Nights at Freddy's Funciona</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Objetivo</h3>
+<p>
+Sobreviver das 00h às 06h monitorando os animatrônicos e gerenciando recursos.
+</p>
+</div>
+
+<div class="card">
+<h3>Câmeras</h3>
+<p>
+Permitem rastrear movimentações dos personagens e antecipar ataques.
+</p>
+</div>
+
+<div class="card">
+<h3>Energia</h3>
+<p>
+Portas, luzes e câmeras consomem energia. Quando acaba, você fica indefeso.
+</p>
+</div>
+
+<div class="card">
+<h3>Estratégia</h3>
+<p>
+Tomar decisões rápidas e eficientes é a chave para sobreviver.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="animatronicos">
+
+<h2 class="section-title">Animatrônicos Principais</h2>
+
+<div class="tabs">
+
+<button class="tab-btn active" data-tab="freddy">Freddy</button>
+<button class="tab-btn" data-tab="bonnie">Bonnie</button>
+<button class="tab-btn" data-tab="chica">Chica</button>
+<button class="tab-btn" data-tab="foxy">Foxy</button>
+
+</div>
+
+<div id="freddy" class="tab-content active">
+<h3>Freddy Fazbear</h3>
+<p>
+O líder da banda. Costuma se mover silenciosamente e se torna mais perigoso nas noites avançadas.
+</p>
+</div>
+
+<div id="bonnie" class="tab-content">
+<h3>Bonnie</h3>
+<p>
+Geralmente um dos primeiros animatrônicos a deixar o palco. Ataca pela porta esquerda.
+</p>
+</div>
+
+<div id="chica" class="tab-content">
+<h3>Chica</h3>
+<p>
+Costuma utilizar o corredor direito. Sua movimentação pode ser difícil de prever.
+</p>
+</div>
+
+<div id="foxy" class="tab-content">
+<h3>Foxy</h3>
+<p>
+Fica escondido na Pirate Cove. Se ignorado por muito tempo, corre diretamente para o escritório.
+</p>
+</div>
+
+</section>
+
+<section id="sistemas">
+
+<h2 class="section-title">Sistemas do Jogo</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Sistema de Vigilância</h3>
+<p>
+As câmeras são sua principal fonte de informação. Saber quando olhar é tão importante quanto saber onde olhar.
+</p>
+</div>
+
+<div class="card">
+<h3>Gerenciamento de Energia</h3>
+<p>
+Cada ação possui custo. Jogadores experientes economizam energia para as horas finais.
+</p>
+</div>
+
+<div class="card">
+<h3>IA dos Animatrônicos</h3>
+<p>
+Cada personagem possui padrões únicos de comportamento que evoluem durante a noite.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="lore">
+
+<h2 class="section-title">Lore e Linha do Tempo</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<h3>Fredbear's Family Diner</h3>
+<p>
+O ponto de origem dos acontecimentos da franquia.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>Desaparecimentos Misteriosos</h3>
+<p>
+Casos envolvendo crianças se tornam o núcleo dos mistérios da série.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>William Afton</h3>
+<p>
+Figura central da narrativa e responsável por eventos que impactam toda a franquia.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>Springtrap</h3>
+<p>
+Uma das revelações mais importantes da história de FNAF.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="easter-eggs">
+
+<h2 class="section-title">Mistérios e Easter Eggs</h2>
+
+<div class="center">
+<button class="reveal-btn" id="openModal">
+Revelar Teorias e Segredos
+</button>
+</div>
+
+</section>
+
+<section id="dicas">
+
+<h2 class="section-title">Dicas de Sobrevivência</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Evite Pânico</h3>
+<p>
+O maior inimigo do jogador é desperdiçar energia em momentos desnecessários.
+</p>
+</div>
+
+<div class="card">
+<h3>Observe Foxy</h3>
+<p>
+Ignorar a Pirate Cove por muito tempo pode ser fatal.
+</p>
+</div>
+
+<div class="card">
+<h3>Conheça os Padrões</h3>
+<p>
+Cada animatrônico possui comportamentos específicos.
+</p>
+</div>
+
+<div class="card">
+<h3>Controle o Ritmo</h3>
+<p>
+Verifique câmeras estrategicamente em vez de deixá-las abertas constantemente.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<h3>FNAF ARCHIVES</h3>
+<p>
+Explore. Sobreviva. Descubra a Verdade.
+</p>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" id="closeModal">&times;</span>
+
+<h2>Segredos da Franquia</h2>
+
+<p>
+• As mensagens escondidas nos minigames ajudaram a comunidade a reconstruir a cronologia dos eventos.
+</p>
+
+<br>
+
+<p>
+• Diversos jornais e recortes aparecem rapidamente em telas específicas, revelando informações sobre desaparecimentos.
+</p>
+
+<br>
+
+<p>
+• Muitos detalhes da história nunca são explicados diretamente e precisam ser descobertos pela observação.
+</p>
+
+<br>
+
+<p>
+• A comunidade passou anos montando teorias até que vários eventos fossem confirmados em jogos posteriores.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================
+   TABS
+========================= */
+
+const buttons = document.querySelectorAll('.tab-btn');
+const tabs = document.querySelectorAll('.tab-content');
+
+buttons.forEach(button => {
+
+button.addEventListener('click', () => {
+
+buttons.forEach(btn => btn.classList.remove('active'));
+tabs.forEach(tab => tab.classList.remove('active'));
+
+button.classList.add('active');
+
+document
+.getElementById(button.dataset.tab)
+.classList.add('active');
+
+});
+
+});
+
+/* =========================
+   MODAL
+========================= */
+
+const modal = document.getElementById("modal");
+const openModal = document.getElementById("openModal");
+const closeModal = document.getElementById("closeModal");
+
+openModal.onclick = () => {
+modal.style.display = "flex";
+};
+
+closeModal.onclick = () => {
+modal.style.display = "none";
+};
+
+window.onclick = (event) => {
+if(event.target === modal){
+modal.style.display = "none";
+}
+};
+
+/* =========================
+   ANIMAÇÃO AO ROLAR
+========================= */
+
+const observer = new IntersectionObserver(entries => {
+
+entries.forEach(entry => {
+
+if(entry.isIntersecting){
+entry.target.style.opacity = "1";
+entry.target.style.transform = "translateY(0)";
+}
+
+});
+
+});
+
+document.querySelectorAll(".card, .timeline-item").forEach(el => {
+
+el.style.opacity = "0";
+el.style.transform = "translateY(40px)";
+el.style.transition = "0.6s";
+
+observer.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>
